@@ -273,6 +273,52 @@ jobs:
     with:
       tag: ${{ needs.versions.outputs.version }}
 
+  # johnpbloch/wordpress often lags behind a WordPress release. A version that is missing within
+  # 48 hours of the release is skipped instead of failing. After that it fails.
+  check-johnpbloch:
+    name: Check johnpbloch/wordpress availability
+    permissions: {}
+    needs:
+      - versions
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      skip: ${{ steps.availability.outputs.skip }}
+    steps:
+      - name: Prepare tag name
+        id: tag
+        uses: $/.github/actions/prepare-tag-name
+        with:
+          tag: ${{ needs.versions.outputs.version }}
+
+      - name: Check package availability
+        id: availability
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_SHORT: ${{ steps.tag.outputs.short }}
+          TAG_LONG: ${{ steps.tag.outputs.long }}
+        run: | #shell
+          curl -sf --retry 3 --connect-timeout 30 --max-time 60 -o metadata.json \
+            https://repo.packagist.org/p2/johnpbloch/wordpress.json
+          FOUND=$(jq --arg v "$TAG_LONG" \
+            '(.packages["johnpbloch/wordpress"] // []) | any(.version == $v)' metadata.json)
+
+          if [ "$FOUND" = "true" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          TAG_DATE="$(gh api "repos/WordPress/WordPress/commits/${TAG_SHORT}" --jq .commit.committer.date)"
+          AGE=$(( $(date +%s) - $(date -d "$TAG_DATE" +%s) ))
+          echo "johnpbloch/wordpress ${TAG_LONG} not found. WordPress ${TAG_SHORT} was tagged at ${TAG_DATE}, $(( AGE / 3600 )) hours ago."
+
+          if [ "$AGE" -lt 172800 ]; then
+            echo "::warning::johnpbloch/wordpress ${TAG_LONG} is not available yet. Skipping verification within 48 hours of the release."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
   verify-packages:
     name: ${{ matrix.label }}
     # Run when the canonical build came from either path: an existing attestation,
@@ -289,6 +335,7 @@ jobs:
     needs:
       - versions
       - check-attestation
+      - check-johnpbloch
       - reproduce
     strategy:
       matrix:
@@ -316,6 +363,9 @@ jobs:
         tag:
           - ${{ needs.versions.outputs.version }}
         source: ${{ fromJSON(needs.check-attestation.outputs.sources || '["reproduced"]') }}
+        # An empty package value matches nothing, so this only excludes when skip is true.
+        exclude:
+          - package: ${{ needs.check-johnpbloch.outputs.skip == 'true' && 'johnpbloch-wordpress' || '' }}
       fail-fast: false
     uses: ./.github/workflows/verify.yml
     with:

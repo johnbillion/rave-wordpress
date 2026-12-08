@@ -27,60 +27,8 @@ env:
   TAG_DATE: ""
 
 jobs:
-  # johnpbloch/wordpress often lags behind a WordPress release. A version that is missing within
-  # 48 hours of the release is skipped instead of failing. After that it fails.
-  check:
-    name: "${{ inputs.package }}${{ inputs.source == 'attested' && ' (attested)' || '' }} availability"
-    if: inputs.package == 'johnpbloch-wordpress' && inputs.tag != 'latest'
-    runs-on: ubuntu-latest
-    permissions: {}
-    timeout-minutes: 5
-    outputs:
-      skip: ${{ steps.availability.outputs.skip }}
-    steps:
-      - name: Prepare tag name
-        id: tag
-        uses: $/.github/actions/prepare-tag-name
-        with:
-          tag: ${{ inputs.tag }}
-
-      - name: Check package availability
-        id: availability
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG_SHORT: ${{ steps.tag.outputs.short }}
-          TAG_LONG: ${{ steps.tag.outputs.long }}
-        run: | #shell
-          curl -sf --retry 3 --connect-timeout 30 --max-time 60 -o metadata.json \
-            https://repo.packagist.org/p2/johnpbloch/wordpress.json
-          FOUND=$(jq --arg v "$TAG_LONG" \
-            '(.packages["johnpbloch/wordpress"] // []) | any(.version == $v)' metadata.json)
-
-          if [ "$FOUND" = "true" ]; then
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-
-          TAG_DATE="$(gh api "repos/WordPress/WordPress/commits/${TAG_SHORT}" --jq .commit.committer.date)"
-          AGE=$(( $(date +%s) - $(date -d "$TAG_DATE" +%s) ))
-          echo "johnpbloch/wordpress ${TAG_LONG} not found. WordPress ${TAG_SHORT} was tagged at ${TAG_DATE}, $(( AGE / 3600 )) hours ago."
-
-          if [ "$AGE" -lt 172800 ]; then
-            echo "::warning::johnpbloch/wordpress ${TAG_LONG} is not available yet. Skipping verification within 48 hours of the release."
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-          fi
-
   verify:
     name: "${{ inputs.package }}${{ inputs.source == 'attested' && ' (attested)' || '' }}"
-    needs:
-      - check
-    # The check job only runs for johnpbloch-wordpress, so a skipped check still verifies.
-    if: |
-      !cancelled() &&
-      needs.check.result != 'failure' &&
-      needs.check.outputs.skip != 'true'
     runs-on: ubuntu-latest
     permissions:
       id-token: write     # Required to generate OIDC token for attestation
