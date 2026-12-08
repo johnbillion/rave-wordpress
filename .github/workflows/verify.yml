@@ -24,6 +24,7 @@ env:
   PACKAGE_INCLUDES_AKISMET: "true"
   PACKAGE_SUFFIX: ""
   AKISMET_VERSION: ""
+  TAG_DATE: ""
 
 jobs:
   verify:
@@ -460,11 +461,27 @@ jobs:
           echo "Akismet version: $AKISMET_VERSION"
           echo "AKISMET_VERSION=$AKISMET_VERSION" >> "$GITHUB_ENV"
 
+      # Plugin tags can be edited after a WordPress release, for example to bump the "Tested up to"
+      # header, so Akismet is fetched as it was when the WordPress version was tagged.
+      - name: Get WordPress tag date
+        if: env.PACKAGE_INCLUDES_AKISMET == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_SHORT: ${{ steps.tag.outputs.short }}
+          TAG_LATEST: ${{ steps.extract.outputs.latest }}
+        run: | #shell
+          TAG="${TAG_LATEST:-$TAG_SHORT}"
+          TAG="${TAG%.0}"
+          TAG_DATE="$(gh api "repos/WordPress/WordPress/commits/${TAG}" --jq .commit.committer.date)"
+          test -n "$TAG_DATE"
+          echo "WordPress ${TAG} tag date: $TAG_DATE"
+          echo "TAG_DATE=$TAG_DATE" >> "$GITHUB_ENV"
+
       - name: Fetch Akismet ${{ env.AKISMET_VERSION }} from source
         if: env.PACKAGE_INCLUDES_AKISMET == 'true'
         uses: johnbillion/plugin-infrastructure/actions/svn-with-retry@5da00cd003a94ef534a553d48b78a20ef4fadf0d # 2.9.7
         with:
-          url: https://plugins.svn.wordpress.org/akismet/tags/${{ env.AKISMET_VERSION }}/
+          url: https://plugins.svn.wordpress.org/akismet/tags/${{ env.AKISMET_VERSION }}/@{${{ env.TAG_DATE }}}
           path: akismet-source
 
       - name: Verify Akismet
