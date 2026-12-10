@@ -30,4 +30,4 @@ jobs:
       security-events: write # Required for codeql-action/upload-sarif to upload SARIF files.
       actions: read          # Needed for codeql-action/upload-sarif to read workflow run info.
       contents: read         # Needed to clone the repo.
-    uses: johnbillion/plugin-infrastructure/.github/workflows/reusable-workflow-lint.yml@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+    uses: johnbillion/plugin-infrastructure/.github/workflows/reusable-workflow-lint.yml@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
