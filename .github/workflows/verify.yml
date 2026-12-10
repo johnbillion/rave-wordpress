@@ -147,7 +147,7 @@ jobs:
 
       - name: Get zip file from GitHub
         if: inputs.package == 'github-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -162,7 +162,7 @@ jobs:
 
       - name: Get zip file from wordpress.org
         if: inputs.package == 'wordpress.org-zip' && inputs.tag != 'latest'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -175,7 +175,7 @@ jobs:
 
       - name: Get tar file from wordpress.org
         if: inputs.package == 'wordpress.org-tar' && inputs.tag != 'latest'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.tar.gz
@@ -189,7 +189,7 @@ jobs:
 
       - name: Get latest zip file from wordpress.org
         if: inputs.package == 'wordpress.org-zip' && inputs.tag == 'latest'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: https://wordpress.org/latest.zip
           output: package.zip
@@ -202,7 +202,7 @@ jobs:
 
       - name: Get latest tar file from wordpress.org
         if: inputs.package == 'wordpress.org-tar' && inputs.tag == 'latest'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: https://wordpress.org/latest.tar.gz
           output: package.tar.gz
@@ -216,7 +216,7 @@ jobs:
 
       - name: Get zip file from downloads.wordpress.org
         if: inputs.package == 'downloads.wordpress.org-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -229,7 +229,7 @@ jobs:
 
       - name: Get tar file from downloads.wordpress.org
         if: inputs.package == 'downloads.wordpress.org-tar'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.tar.gz
@@ -243,7 +243,7 @@ jobs:
 
       - name: Get no-content zip file from downloads.wordpress.org
         if: inputs.package == 'downloads.wordpress.org-no-content-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -256,7 +256,7 @@ jobs:
 
       - name: Get new-bundled zip file from downloads.wordpress.org
         if: inputs.package == 'downloads.wordpress.org-new-bundled-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -269,7 +269,7 @@ jobs:
 
       - name: Get zip file from downloads.w.org
         if: inputs.package == 'downloads.w.org-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -282,7 +282,7 @@ jobs:
 
       - name: Get tar file from downloads.w.org
         if: inputs.package == 'downloads.w.org-tar'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.tar.gz
@@ -296,7 +296,7 @@ jobs:
 
       - name: Download zip from build.trac.wordpress.org
         if: inputs.package == 'build.trac.wordpress.org'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -311,7 +311,7 @@ jobs:
 
       - name: Download zip from core-updates.wpengine.com
         if: inputs.package == 'wpengine-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -324,7 +324,7 @@ jobs:
 
       - name: Download zip from api.aspirecloud.net
         if: inputs.package == 'aspirecloud-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -337,7 +337,7 @@ jobs:
 
       - name: Download zip from pantheon-systems/WordPress
         if: inputs.package == 'pantheon-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: ${{ env.PACKAGE_URL }}
           output: package.zip
@@ -479,7 +479,7 @@ jobs:
 
       - name: Fetch Akismet ${{ env.AKISMET_VERSION }} from source
         if: env.PACKAGE_INCLUDES_AKISMET == 'true'
-        uses: johnbillion/plugin-infrastructure/actions/svn-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/svn-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: https://plugins.svn.wordpress.org/akismet/tags/${{ env.AKISMET_VERSION }}/@{${{ env.TAG_DATE }}}
           path: akismet-source

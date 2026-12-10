@@ -43,13 +43,13 @@ jobs:
 
       - name: SVN checkout develop.svn.wordpress.org
         if: inputs.source == 'develop.svn.wordpress.org'
-        uses: johnbillion/plugin-infrastructure/actions/svn-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/svn-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: https://develop.svn.wordpress.org/tags/${{ steps.tag.outputs.short }}/
 
       - name: Download zip from core.trac.wordpress.org
         if: inputs.source == 'core.trac.wordpress.org'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: https://core.trac.wordpress.org/browser/tags/${{ steps.tag.outputs.short }}?format=zip
           output: package.zip
