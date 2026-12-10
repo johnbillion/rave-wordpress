@@ -31,13 +31,13 @@ jobs:
           persist-credentials: false
 
       - name: Download checksums from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: https://api.wordpress.org/core/checksums/1.0/?version=${{ steps.tag.outputs.short }}
           output: checksums.json
 
       - name: Download zip from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@9e33066f657b713c6248f502b20f7093d6efb207 # 4.0.1
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.zip
           output: wordpress-${{ steps.tag.outputs.short }}.zip
