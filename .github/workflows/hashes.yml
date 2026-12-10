@@ -24,13 +24,13 @@ jobs:
           tag: ${{ inputs.tag }}
 
       - name: Download zip from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.zip
           output: package.zip
 
       - name: Download MD5 hash from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.zip.md5
           output: package.zip.md5
@@ -54,13 +54,13 @@ jobs:
           tag: ${{ inputs.tag }}
 
       - name: Download zip from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.zip
           output: package.zip
 
       - name: Download SHA-1 hash from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.zip.sha1
           output: package.zip.sha1
@@ -84,13 +84,13 @@ jobs:
           tag: ${{ inputs.tag }}
 
       - name: Download tar.gz from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.tar.gz
           output: package.tar.gz
 
       - name: Download MD5 hash from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.tar.gz.md5
           output: package.tar.gz.md5
@@ -114,13 +114,13 @@ jobs:
           tag: ${{ inputs.tag }}
 
       - name: Download tar.gz from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.tar.gz
           output: package.tar.gz
 
       - name: Download SHA-1 hash from wordpress.org
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://wordpress.org/wordpress-${{ steps.tag.outputs.short }}.tar.gz.sha1
           output: package.tar.gz.sha1

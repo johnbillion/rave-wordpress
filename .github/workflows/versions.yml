@@ -55,7 +55,7 @@ jobs:
 
       - name: Fetch pantheon-systems/wordpress-composer versions
         if: inputs.package == 'pantheon-wordpress-composer'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://repo.packagist.org/p2/pantheon-systems/wordpress-composer.json
           output: pantheon-wordpress-composer.json
@@ -74,7 +74,7 @@ jobs:
 
       - name: Fetch roots/wordpress-full versions
         if: inputs.package == 'roots-wordpress-full'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://repo.packagist.org/p2/roots/wordpress-full.json
           output: roots-wordpress-full.json
@@ -93,7 +93,7 @@ jobs:
 
       - name: Fetch roots/wordpress-no-content versions
         if: inputs.package == 'roots-wordpress-no-content'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://repo.packagist.org/p2/roots/wordpress-no-content.json
           output: roots-wordpress-no-content.json
@@ -112,7 +112,7 @@ jobs:
 
       - name: Fetch johnpbloch/wordpress versions
         if: inputs.package == 'johnpbloch-wordpress'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://repo.packagist.org/p2/johnpbloch/wordpress.json
           output: johnpbloch-wordpress.json
@@ -131,7 +131,7 @@ jobs:
 
       - name: Fetch wp-core/wordpress versions
         if: inputs.package == 'wp-core-wordpress'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://api.wordpress.org/packages/p2/wp-core/wordpress.json
           output: wp-core-wordpress.json
@@ -150,7 +150,7 @@ jobs:
 
       - name: Fetch AspireCloud versions
         if: inputs.package == 'aspirecloud-zip'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://api.aspirecloud.net/core/version-check/1.7/
           output: aspirecloud-versions.json
@@ -218,7 +218,7 @@ jobs:
 
       - name: Fetch stable-check data
         if: inputs.package == 'stable-check'
-        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@ab04d9f680aefa2d1fe16d3e98b1d3b251182828 # 4.0.2
+        uses: johnbillion/plugin-infrastructure/actions/download-with-retry@85f83798fefabe38fec4d7e3e5a47664660a3268 # 4.0.3
         with:
           url: https://api.wordpress.org/core/stable-check/1.0/
           output: stable-check.json
